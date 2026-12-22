@@ -1,11 +1,15 @@
-FROM node:8
 
-RUN mkdir -p /usr/src/app
+FROM node:20-alpine
 
 WORKDIR /usr/src/app
 
-ADD package.json /usr/src/app/package.json
-RUN npm install --production
-ADD server.js /usr/src/app/server.js
+COPY package.json .
 
-ENTRYPOINT ["node", "server.js"]
+RUN npm install --omit=dev
+
+COPY server.js .
+
+EXPOSE 4444
+
+CMD ["npm", "start"]
+

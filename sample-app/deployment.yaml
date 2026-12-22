@@ -1,0 +1,41 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: sample-app
+  namespace: node-app
+  labels:
+    app: sample-app
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: sample-app
+
+  template:
+    metadata:
+      labels:
+        app: sample-app
+
+    spec:
+      containers:
+      - name: sample-app
+        image: shreel1928/sample-app:v1
+
+        env:
+        - name: APP_NAME
+          value: "sample-app"
+
+        - name: TEST_ME
+          value: "Hello, world!"
+
+        - name: PORT
+          value: "4444"
+
+        ports:
+        - containerPort: 4444
+          name: sample-app
+
