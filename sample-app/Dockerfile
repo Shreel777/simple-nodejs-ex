@@ -1,4 +1,3 @@
-
 FROM node:20-alpine
 
 WORKDIR /usr/src/app
@@ -9,7 +8,6 @@ RUN npm install --omit=dev
 
 COPY server.js .
 
-EXPOSE 4444
+EXPOSE 3000
 
 CMD ["npm", "start"]
-

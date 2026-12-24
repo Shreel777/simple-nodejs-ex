@@ -1,19 +1,18 @@
+
 {
   "name": "sample-app",
   "version": "1.0.0",
-  "description": "",
+  "description": "Node.js application with PostgreSQL",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js"
   },
   "author": "",
   "license": "MIT",
-
   "dependencies": {
-  "moment": "2.19.3",
-  "qs": "2.2.0",
-  "mysql2": "^3.14.3"
-
+    "moment": "2.19.3",
+    "qs": "2.2.0",
+    "pg": "^8.16.3"
   }
 }
+

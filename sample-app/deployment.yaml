@@ -6,7 +6,7 @@ metadata:
   namespace: node-app
 
 spec:
-  replicas: 1
+  replicas: 3
 
   selector:
     matchLabels:
@@ -20,10 +20,30 @@ spec:
     spec:
       containers:
         - name: sample-app
-          image: shreel1928/sample-app:v2
+          image: shreel1928/sample-app:v4
 
           ports:
-            - containerPort: 4444
+            - containerPort: 3000
 
+          env:
+            - name: PORT
+              value: "3000"
 
+            - name: DB_HOST
+              value: "postgresql"
+
+            - name: DB_PORT
+              value: "5432"
+
+            - name: DB_NAME
+              value: "appdb"
+
+            - name: DB_USER
+              value: "appuser"
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: DB_PASSWORD
 
