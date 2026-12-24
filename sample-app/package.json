@@ -9,8 +9,11 @@
   },
   "author": "",
   "license": "MIT",
+
   "dependencies": {
-    "moment": "2.19.3",
-    "qs": "2.2.0"
+  "moment": "2.19.3",
+  "qs": "2.2.0",
+  "mysql2": "^3.14.3"
+
   }
 }
